@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MJ Educação — Escolha seu curso</title>
-  <meta name="description" content="Entre no grupo de pré-inscritos do curso de Teologia, Missiologia ou FIMC da MJ Educação, escola da Missão Josué.">
+  <meta name="description" content="Entre no grupo de pré-inscritos do curso de Teologia, Missões Avançadas ou FIMC da MJ Educação, escola da Missão Josué.">
   <meta name="theme-color" content="#0B1A33">
   <link rel="canonical" href="https://avivozes-web.github.io/mj-educacao-cursos/">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -19,292 +19,135 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy: #0B1A33;
-      --navy-deep: #07101F;
-      --navy-card: #102544;
-      --orange: #F47B20;
-      --orange-soft: #FF9A4A;
-      --white: #FFFFFF;
-      --muted: rgba(255, 255, 255, 0.72);
-      --line: rgba(255, 255, 255, 0.14);
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; }
-    body {
-      font-family: Montserrat, system-ui, sans-serif;
-      background: var(--navy-deep);
-      color: var(--white);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    .bg {
-      min-height: 100dvh;
-      background:
-        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(244, 123, 32, 0.18), transparent 60%),
-        radial-gradient(ellipse 70% 50% at 50% 110%, rgba(244, 123, 32, 0.08), transparent 55%),
-        linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: calc(28px + var(--safe-top)) 22px calc(28px + var(--safe-bottom));
-    }
-    main {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex: 1;
-    }
-    .logo {
-      width: 132px;
-      height: auto;
-      margin-bottom: 28px;
-      display: block;
-    }
-    h1 {
-      font-family: Oswald, sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.85rem, 7.2vw, 2.35rem);
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      text-align: center;
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-    h1 .accent { color: var(--orange); }
-    .lead {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.45;
-      margin-bottom: 28px;
-      max-width: 22em;
-    }
-    .cursos {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .curso {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      min-height: 84px;
-      padding: 16px 16px 16px 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      color: var(--white);
-      text-decoration: none;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .curso::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 4px;
-      background: var(--orange);
-    }
-    .curso:hover, .curso:focus-visible {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(244, 123, 32, 0.55);
-      transform: translateY(-1px);
-      outline: none;
-    }
-    .curso.is-soon {
-      opacity: 0.85;
-      cursor: default;
-      pointer-events: none;
-    }
-    .curso.is-soon::before { background: rgba(255, 255, 255, 0.28); }
-    .curso.is-soon:hover { transform: none; background: rgba(255, 255, 255, 0.04); border-color: var(--line); }
-    .curso .txt { flex: 1; min-width: 0; }
-    .curso .nome {
-      font-family: Oswald, sans-serif;
-      font-weight: 600;
-      font-size: 1.28rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: block;
-      line-height: 1.1;
-    }
-    .curso .sub {
-      display: block;
-      margin-top: 5px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .pill {
-      flex-shrink: 0;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--orange);
-      color: var(--navy);
-    }
-    .curso.is-soon .pill {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-    .arrow {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      color: var(--orange);
-    }
-    footer {
-      margin-top: auto;
-      padding-top: 32px;
-      text-align: center;
-      width: 100%;
-    }
-    footer .apoio {
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--muted);
-      line-height: 1.4;
-      margin: 0 auto 12px;
-      max-width: 20em;
-    }
-    footer .secretaria {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 420px;
-      min-height: 58px;
-      margin: 0 auto;
-      padding: 10px 22px 10px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--orange);
-      background: rgba(244, 123, 32, 0.10);
-      color: var(--white);
-      text-decoration: none;
-      font-family: Montserrat, system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    footer .secretaria:hover, footer .secretaria:focus-visible {
-      background: var(--orange);
-      color: var(--navy);
-      transform: translateY(-1px);
-      outline: none;
-    }
-    footer .secretaria .zap {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--orange);
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-    }
-    footer .secretaria:hover .zap, footer .secretaria:focus-visible .zap { background: var(--navy); color: var(--orange); }
-    footer .secretaria .zap svg { width: 21px; height: 21px; }
-    footer .brand {
-      margin-top: 14px;
-      font-size: 0.7rem;
-      color: rgba(255, 255, 255, 0.4);
-    }
-    @media (min-width: 720px) {
-      .bg { padding-top: calc(48px + var(--safe-top)); }
-      .logo { width: 148px; }
+    :root{--navy:#0B1A33;--navy-deep:#081428;--card:#11264A;--orange:#F08A2E;--cream:#F6EFE3;--muted:rgba(246,239,227,.82);--line:rgba(255,255,255,.12)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{overflow-x:clip}
+    body{font-family:Montserrat,system-ui,sans-serif;background:var(--navy);color:var(--cream);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    /* HERO — como o panfleto: logo à esquerda, foto à direita com canto arredondado */
+    .hero{padding-top:calc(22px + env(safe-area-inset-top,0px));overflow:hidden}
+    .foto{float:right;width:56%;aspect-ratio:820/1000;margin:calc(-22px - env(safe-area-inset-top,0px)) -22px 14px 14px;
+      border-bottom-left-radius:110px;object-fit:cover;shape-outside:margin-box;display:block}
+    .logo{width:78px;height:auto;display:block;margin-bottom:26px}
+    h1{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:2.55rem;line-height:1.04;letter-spacing:.01em;color:#fff}
+    h1 .acc{color:var(--orange);display:block}
+    .lead{font-size:.95rem;line-height:1.5;color:var(--muted);margin-top:16px}
+    .lead b{color:#fff;font-weight:600}
+    /* ESCOLHA SEU CURSO */
+    .escolha{clear:both;padding-top:38px;padding-bottom:20px}
+    h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.9rem;letter-spacing:.02em;color:#fff}
+    h2 span{color:var(--orange)}
+    .escolha .intro{font-size:.92rem;color:var(--muted);margin:6px 0 20px}
+    .cursos{display:grid;gap:14px}
+    .curso{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 18px;display:flex;flex-direction:column}
+    .top{display:flex;align-items:center;gap:12px}
+    .check{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+    .check svg{width:17px;height:17px}
+    .nome{font-family:Oswald,sans-serif;font-weight:600;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+    .sigla{font-size:.8rem;font-weight:500;color:rgba(246,239,227,.66);margin:10px 0 0 42px;line-height:1.4}
+    .frase{font-size:.97rem;line-height:1.45;margin:8px 0 0 42px;color:var(--cream)}
+    .sigla + .frase{margin-top:4px}
+    .btn{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;
+      background:var(--orange);color:var(--navy);text-decoration:none;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+    .btn svg{width:20px;height:20px}
+    .btn:hover,.btn:focus-visible{filter:brightness(1.06);outline:none}
+    .curso.is-soon .btn{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,.3);pointer-events:none}
+    /* BLOCO LARANJA CURVO */
+    .rodape{position:relative;overflow:hidden;margin-top:10px;color:var(--navy);text-align:center;padding:74px 22px calc(34px + env(safe-area-inset-bottom,0px))}
+    .rodape::before{content:"";position:absolute;left:-30%;right:-30%;top:0;bottom:0;background:var(--orange);border-radius:50% 50% 0 0/56px 56px 0 0;z-index:0}
+    .rodape>*{position:relative;z-index:1}
+    .chamado{font-weight:700;font-size:1.25rem;letter-spacing:.01em}
+    .zap-label{display:block;margin-top:10px;font-size:.92rem;font-weight:600;line-height:1.35;color:rgba(11,26,51,.85)}
+    /* BOTÃO DA SECRETARIA: sólido, grande, com sombra, evidente como botão */
+    .zap{margin:20px auto 0;display:flex;align-items:center;gap:14px;width:100%;max-width:420px;min-height:80px;padding:12px 18px 12px 14px;
+      border-radius:22px;background:var(--navy);color:#fff;text-decoration:none;text-align:left;
+      border:2px solid rgba(255,255,255,.14);
+      box-shadow:0 14px 28px -8px rgba(11,26,51,.65),0 3px 0 rgba(8,18,38,.9),inset 0 1px 0 rgba(255,255,255,.12);
+      transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+    .zap:hover,.zap:focus-visible{transform:translateY(-2px);filter:brightness(1.12);outline:none}
+    .zap:active{transform:translateY(2px);box-shadow:0 6px 14px -6px rgba(11,26,51,.7),0 1px 0 rgba(8,18,38,.9)}
+    .zap .ico{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.28)}
+    .zap .ico svg{width:30px;height:30px}
+    .zap .tx{flex:1;display:flex;flex-direction:column;gap:3px}
+    .zap .t1{font-weight:800;font-size:1.12rem;line-height:1.15;letter-spacing:.01em}
+    .zap .t2{font-weight:600;font-size:.84rem;line-height:1.2;color:var(--orange)}
+    .zap .seta{flex-shrink:0;width:26px;height:26px;color:var(--orange)}
+    .brand{margin-top:16px;font-size:.75rem;font-weight:600;color:rgba(11,26,51,.72)}
+    @media (min-width:900px){
+      .wrap{padding:0 40px}
+      .hero{padding-top:40px}
+      .foto{width:50%;margin:-40px min(-40px, calc((1080px - 100vw) / 2 - 40px)) 20px 30px;border-bottom-left-radius:200px}
+      .logo{width:104px;margin-bottom:56px}
+      h1{font-size:4.4rem}
+      .lead{font-size:1.1rem;max-width:30em}
+      .escolha{padding-top:56px}
+      .wrap.escolha{padding-left:40px;padding-right:40px}
+      h2{font-size:2.5rem}
+      .cursos{grid-template-columns:repeat(3,1fr);gap:20px}
+      .curso{padding:24px}
+      .btn{margin-top:auto}
+      .frase{margin-bottom:22px}
+      .rodape{margin-top:30px;padding:110px 22px 48px}
+      .rodape::before{border-radius:50% 50% 0 0/90px 90px 0 0}
+      .chamado{font-size:1.6rem}
     }
   </style>
 </head>
 <body>
-  <div class="bg">
-    <main>
+  <header class="hero">
+    <div class="wrap">
+      <img class="foto" src="foto-turma.jpg" alt="Alunos estudando a Bíblia juntos">
       <img class="logo" src="logo-mj-white.png" width="595" height="517" alt="MJ Educação">
-      <h1>Escolha seu <span class="accent">curso</span></h1>
-      <p class="lead">Entre no grupo de pré-inscritos do curso que deseja fazer.</p>
-      <div class="cursos" id="cursos">
-        <a class="curso" data-key="teologia" href="https://chat.whatsapp.com/Go3rNdk77N71E0faKvFDHw" target="_blank" rel="noopener noreferrer">
-          <span class="txt">
-            <span class="nome">Teologia</span>
-            <span class="sub">Fundamentos das Escrituras para o ministério</span>
-          </span>
-          <span class="pill" data-status>Em breve</span>
-        </a>
-        <a class="curso" data-key="missiologia" href="https://chat.whatsapp.com/LByDBJqsTg3C8x9H0tS7SK" target="_blank" rel="noopener noreferrer">
-          <span class="txt">
-            <span class="nome">Missões Avançadas</span>
-            <span class="sub">Curso Avançado de Missões</span>
-          </span>
-          <span class="pill" data-status>Em breve</span>
-        </a>
-        <a class="curso" data-key="fimc" href="https://chat.whatsapp.com/KCe2H0bczdDKp3tHmgZCiy" target="_blank" rel="noopener noreferrer">
-          <span class="txt">
-            <span class="nome">FIMC</span>
-            <span class="sub">Formação Integral para o Ministério com Crianças</span>
-          </span>
-          <span class="pill" data-status>Em breve</span>
-        </a>
+      <h1>E se a próxima turma <span class="acc">for a sua?</span></h1>
+      <p class="lead"><b>Há 26 anos formando pessoas para servir.</b> Você terá apostilas completas, podcasts de cada matéria, quiz e flashcards pra fixar o conteúdo e o app do aluno na palma da mão.</p>
+    </div>
+  </header>
+
+  <main class="wrap escolha">
+    <h2>Escolha seu <span>curso</span></h2>
+    <p class="intro">Entre no grupo de pré-inscritos do curso que deseja fazer.</p>
+    <div class="cursos" id="cursos">
+      <div class="curso" data-key="teologia">
+        <div class="top"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nome">Teologia</span></div>
+        <p class="frase">Conheça a Palavra com profundidade.</p>
+        <a class="btn" href="https://chat.whatsapp.com/Go3rNdk77N71E0faKvFDHw" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4z"/></svg>Entrar no grupo</a>
       </div>
-    </main>
-    <footer>
-      <p class="apoio">Dúvidas ou informações? Chame a secretaria no WhatsApp</p>
-      <a class="secretaria" href="https://wa.me/5527999741931?text=Ol%C3%A1%21%20Conheci%20a%20MJ%20Educa%C3%A7%C3%A3o%20na%20formatura%20de%20Miss%C3%B5es%20do%20dia%2005%2F12%2F2026%20e%20tenho%20interesse%20nos%20cursos.%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
-        <span class="zap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4z"/></svg></span>
-        <span class="txt-sec">Fale com a secretaria</span>
-      </a>
-      <p class="brand">MJ Educação · Missão Josué</p>
-    </footer>
-  </div>
+      <div class="curso" data-key="missiologia">
+        <div class="top"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nome">Missões Avançadas</span></div>
+        <p class="frase">Prepare-se para levar o Evangelho às nações.</p>
+        <a class="btn" href="https://chat.whatsapp.com/LByDBJqsTg3C8x9H0tS7SK" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4z"/></svg>Entrar no grupo</a>
+      </div>
+      <div class="curso" data-key="fimc">
+        <div class="top"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nome">FIMC</span></div>
+        <p class="sigla">(Formação Integral para o Ministério com Crianças)</p>
+        <p class="frase">Ensine as crianças no caminho do Senhor, com formação completa.</p>
+        <a class="btn" href="https://chat.whatsapp.com/KCe2H0bczdDKp3tHmgZCiy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4z"/></svg>Entrar no grupo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p class="chamado">SEU CHAMADO MERECE PREPARO!</p>
+    <span class="zap-label">Dúvidas ou informações sobre os cursos?</span>
+    <a class="zap" href="https://wa.me/5527999741931?text=Ol%C3%A1%21%20Conheci%20a%20MJ%20Educa%C3%A7%C3%A3o%20na%20formatura%20de%20Miss%C3%B5es%20do%20dia%2005%2F12%2F2026%20e%20tenho%20interesse%20nos%20cursos.%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4z"/></svg></span>
+      <span class="tx"><span class="t1">Fale com a secretaria</span><span class="t2">Chame no WhatsApp</span></span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <p class="brand">MJ Educação · Missão Josué</p>
+  </footer>
   <script>
-    // ============================================================
-    // LINKS DOS GRUPOS DE PRÉ-INSCRITOS (WhatsApp)
-    // Cole o link de convite de cada grupo entre as aspas.
-    // Com o campo vazio, o botão aparece como "Em breve".
-    // Depois de salvar, faça o commit e o push neste repositório.
-    // O endereço da página — e o QR do panfleto — permanece o mesmo.
-    // ============================================================
+    // LINKS DOS GRUPOS DE PRÉ-INSCRITOS (WhatsApp) — os mesmos da página atual.
+    // Com o campo vazio, o botão aparece como "Em breve". O endereço da página (e o QR do panfleto) não muda.
     const LINKS = {
       teologia: 'https://chat.whatsapp.com/Go3rNdk77N71E0faKvFDHw',
       missiologia: 'https://chat.whatsapp.com/LByDBJqsTg3C8x9H0tS7SK',
       fimc: 'https://chat.whatsapp.com/KCe2H0bczdDKp3tHmgZCiy'
     };
-
-    (function applyLinks() {
-      const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-      document.querySelectorAll('.curso').forEach(function (el) {
-        const key = el.getAttribute('data-key');
-        const url = (LINKS[key] || '').trim();
-        const status = el.querySelector('[data-status]');
-        if (url) {
-          el.href = url;
-          el.target = '_blank';
-          el.rel = 'noopener noreferrer';
-          el.classList.remove('is-soon');
-          el.removeAttribute('aria-disabled');
-          if (status) status.outerHTML = arrow;
-        } else {
-          el.href = '#';
-          el.classList.add('is-soon');
-          el.setAttribute('aria-disabled', 'true');
-          el.addEventListener('click', function (ev) { ev.preventDefault(); });
-        }
-      });
-    })();
+    document.querySelectorAll('.curso').forEach(function (el) {
+      var url = (LINKS[el.getAttribute('data-key')] || '').trim(), a = el.querySelector('.btn');
+      if (url) { a.href = url; } else { el.classList.add('is-soon'); a.removeAttribute('href'); a.lastChild.textContent = 'Em breve'; }
+    });
   </script>
 </body>
 </html>

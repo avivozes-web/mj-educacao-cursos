@@ -4,7 +4,7 @@ Página pública do QR do panfleto da formatura:
 
 **https://avivozes-web.github.io/mj-educacao-cursos/**
 
-Cada botão abre o grupo de WhatsApp de pré-inscritos do curso escolhido (Teologia, Missiologia ou FIMC). Sem mensagem pronta: o convite abre direto no grupo.
+Cada botão abre o grupo de WhatsApp de pré-inscritos do curso escolhido (Teologia, Missões Avançadas ou FIMC). Sem mensagem pronta: o convite abre direto no grupo.
 
 ## Como atualizar os links dos grupos
 
